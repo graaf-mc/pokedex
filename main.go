@@ -6,10 +6,15 @@ import (
 	"os"
 )
 
+type Config struct {
+	Next     *string
+	Previous *string
+}
+
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*Config) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -24,18 +29,24 @@ func getCommands() map[string]cliCommand {
 			description: "Displays a help message",
 			callback:    commandHelp,
 		},
+		"map": {
+			name:        "map",
+			description: "Displays the next page of location areas.",
+			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Displays the previous page of location areas.",
+			callback:    commandMapb,
+		},
 	}
-}
-
-func commandExit() error {
-	fmt.Println("Closing the Pokedex... Goodbye!")
-	os.Exit(0)
-	return nil
 }
 
 func main() {
 	commands := getCommands()
 	scanner := bufio.NewScanner(os.Stdin)
+	config := Config{}
+
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
@@ -48,7 +59,7 @@ func main() {
 			fmt.Println("Unknown command")
 			continue
 		}
-		err := value.callback()
+		err := value.callback(&config)
 		if err != nil {
 			fmt.Printf("Error: %v\n", err)
 		}
