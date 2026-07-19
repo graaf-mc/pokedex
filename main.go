@@ -4,9 +4,13 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"pokecache"
+	"pokedex/internal/pokecache"
+	"time"
 )
 
 type Config struct {
+	Cache    *pokecache.Cache
 	Next     *string
 	Previous *string
 }
@@ -45,7 +49,9 @@ func getCommands() map[string]cliCommand {
 func main() {
 	commands := getCommands()
 	scanner := bufio.NewScanner(os.Stdin)
-	config := Config{}
+	config := Config{
+		Cache: pokecache.NewCache(5 * time.Minute),
+	}
 
 	for {
 		fmt.Print("Pokedex > ")

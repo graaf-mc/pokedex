@@ -15,7 +15,7 @@ func commandMapb(config *Config) error {
 		pageURL = *config.Previous
 	}
 
-	page, err := pokeapi.GetLocationAreas(pageURL)
+	page, err := pokeapi.GetLocationAreas(pageURL, config.Cache)
 	if err != nil {
 		return err
 	}

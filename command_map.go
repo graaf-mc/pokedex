@@ -14,7 +14,7 @@ func commandMap(config *Config) error {
 		pageURL = *config.Next
 	}
 
-	page, err := pokeapi.GetLocationAreas(pageURL)
+	page, err := pokeapi.GetLocationAreas(pageURL, config.Cache)
 	if err != nil {
 		return err
 	}
